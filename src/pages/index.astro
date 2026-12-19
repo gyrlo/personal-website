@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryRow from '../components/EntryRow.astro';
+import {publishedEntries, sections, sectionInfo, sortEntries, settings} from '../lib/content';
+const entries = await publishedEntries();
+---
+<Base>
+  <main id="main" class="home-shell">
+    <section class="intro">
+      <p class="eyebrow intro-label">Personal journal &amp; reference</p>
+      <h1>What happens.<br/>What matters.<br/><em>What it means.</em></h1>
+      <p>{settings.description}</p>
+    </section>
+    <div class="home-grid">
+      {sections.map(section => {
+        const items=sortEntries(entries,section).slice(0,section==='dictionary'?3:2);
+        return <section class:list={['home-section',section]} aria-labelledby={'home-'+section}>
+          <div class="section-top"><div><h2 id={'home-'+section}><a href={'/'+section+'/'}>{sectionInfo[section].title}</a></h2><p>{sectionInfo[section].description}</p></div><a class="all-link" href={'/'+section+'/'} aria-label={'All entries in '+sectionInfo[section].title}>All entries <span aria-hidden="true">→</span></a></div>
+          {items.length > 0 ? <ul class="entry-list">{items.map(entry=><EntryRow entry={entry} compact />)}</ul> : <p class="empty-state">No published entries yet.</p>}
+        </section>;
+      })}
+    </div>
+  </main>
+</Base>

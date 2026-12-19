@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryRow from '../../components/EntryRow.astro';
+import {sections,sectionInfo,publishedEntries,sortEntries,type Section} from '../../lib/content';
+export function getStaticPaths(){ return sections.map(section=>({params:{section}})); }
+const section=Astro.params.section as Section;
+const info=sectionInfo[section];
+const entries=sortEntries(await publishedEntries(),section);
+const letters= [...new Set(entries.map(e=>e.data.title[0]?.toLocaleUpperCase() ?? '#'))];
+---
+<Base title={info.title} description={info.description} section={section}>
+  <main id="main" class="index-shell">
+    <header class="index-header"><p class="eyebrow"><a href="/">Archive</a> / {info.title}</p><h1>{info.title}<span class="accent-dot">.</span></h1><p>{info.description}</p></header>
+    {entries.length===0 ? <p class="empty-state">No published entries yet.</p> : section==='dictionary' ?
+      <><nav class="alphabet" aria-label="Dictionary letters">{letters.map(letter=><a href={'#letter-'+encodeURIComponent(letter)}>{letter}</a>)}</nav>
+      {letters.map(letter=><section class="lexicon-group" id={'letter-'+letter}><h2>{letter}</h2><ul class="entry-list">{entries.filter(e=>e.data.title[0]?.toLocaleUpperCase()===letter).map(entry=><EntryRow entry={entry}/>)}</ul></section>)}</>
+      : <ul class="entry-list index-list">{entries.map(entry=><EntryRow entry={entry}/>)}</ul>}
+  </main>
+</Base>

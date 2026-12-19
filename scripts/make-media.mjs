@@ -1,0 +1,20 @@
+import {chromium} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+const executablePath=process.env.CHROMIUM_PATH;
+const browser=await chromium.launch({executablePath,args:['--no-sandbox']});
+const page=await browser.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1,colorScheme:'light'});
+const site=JSON.parse(readFileSync('src/config/site.json','utf8'));
+await page.goto(process.env.PREVIEW_URL||'http://127.0.0.1:4321/');
+await page.evaluate(async (settings)=>{
+  document.documentElement.dataset.theme='light';
+  document.body.replaceChildren();
+  document.body.style.cssText='display:flex;justify-content:center;min-height:100vh;padding:86px;background:#F4F2ED;color:#20211F';
+  let title=document.createElement('h1');title.textContent=settings.title+'.';title.style.cssText='font:550 88px/1.05 "Source Serif 4 Variable",Georgia,serif;letter-spacing:-.05em;max-width:950px';
+  let desc=document.createElement('p');desc.textContent=settings.description;desc.style.cssText='padding-top:25px;font:400 29px/1.5 "Inter Variable",sans-serif;color:#62665D;max-width:900px';
+  let section=document.createElement('p');section.textContent='Profane  ·  Sacred  ·  Dictionary  ·  Projects';section.style.cssText='padding-top:45px;font:500 19px/1.5 "Inter Variable",sans-serif;color:#826747;letter-spacing:.025em';
+  document.body.append(title,desc,section);await document.fonts.ready;
+},site);
+await page.screenshot({path:'public/social.png'});
+await page.setViewportSize({width:128,height:128});
+await page.evaluate(()=>{document.body.replaceChildren();document.body.style.cssText='background:#F4F2ED;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:0';const mark=document.createElement('div');mark.textContent='A.';mark.style.cssText='font:600 76px/1 "Source Serif 4 Variable",Georgia,serif;color:#426B75;letter-spacing:-.09em';document.body.append(mark);});
+await page.screenshot({path:'public/favicon.png'});await browser.close();

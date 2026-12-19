@@ -1,0 +1,25 @@
+<div id="reference-backdrop" class="reference-backdrop" hidden></div>
+<aside id="reference-panel" class="reference-panel" role="dialog" aria-labelledby="reference-title" hidden>
+  <div class="reference-toolbar">
+    <div class="reference-history"><button class="quiet" type="button" data-ref-back aria-label="Previous reference" disabled>‹</button><button class="quiet" type="button" data-ref-forward aria-label="Next reference" disabled>›</button></div>
+    <span>Reference</span>
+    <button class="quiet close-control" type="button" data-ref-close aria-label="Close reference">×</button>
+  </div>
+  <div class="reference-scroll" tabindex="0">
+    <p class="eyebrow" data-ref-origin></p>
+    <h2 id="reference-title">Reference</h2>
+    <div class="reference-status" role="status" aria-live="polite"></div>
+    <div class="reference-content prose" id="reference-content"></div>
+    <div class="reference-source"><a data-ref-canonical data-full-page href="/" rel="noopener">Open full page →</a></div>
+  </div>
+</aside>
+<div id="reference-tooltip" role="tooltip" class="reference-tooltip" hidden><div data-tip-kind class="eyebrow"></div><strong data-tip-title></strong><p data-tip-description></p><span>Open reference →</span></div>
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <div class="search-heading"><h2 id="search-title">Search the archive</h2><button class="quiet close-control" data-search-close aria-label="Close search" type="button">×</button></div>
+  <label class="sr-only" for="search-input">Search text</label>
+  <input id="search-input" type="search" placeholder="Find an entry or a concept…" autocomplete="off" />
+  <div class="search-filter"><label for="search-section">Section</label><select id="search-section"><option value="">All sections</option><option>Profane</option><option>Sacred</option><option>Dictionary</option><option>Projects</option></select></div>
+  <div id="search-status" role="status" aria-live="polite">Type to search published entries.</div>
+  <ul id="search-results" class="search-results"></ul>
+</dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>

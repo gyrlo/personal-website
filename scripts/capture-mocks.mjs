@@ -1,0 +1,12 @@
+import {chromium} from '@playwright/test';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
+const base=process.env.PREVIEW_URL||'http://127.0.0.1:4321';
+const page=await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1,colorScheme:'light'});
+await page.goto(base+'/');await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'mocks/home-desktop.png',fullPage:true});
+await page.setViewportSize({width:1600,height:920});await page.goto(base+'/sacred/unresolved-question/');await page.evaluate(()=>document.fonts.ready);
+await page.locator('#entry-body').getByRole('link',{name:'distinction',exact:true}).click();
+await page.locator('#reference-title').filter({hasText:'Distinction'}).waitFor();await page.screenshot({path:'mocks/reference-desktop.png'});
+await page.setViewportSize({width:390,height:844});await page.goto(base+'/dictionary/');await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'mocks/dictionary-mobile.png',fullPage:true});
+await page.goto(base+'/profane/morning-walk/');await page.getByRole('link',{name:'attention',exact:true}).click();await page.locator('#reference-title').filter({hasText:'Attention'}).waitFor();await page.screenshot({path:'mocks/reference-mobile.png'});
+await page.setViewportSize({width:1440,height:1100});await page.goto(base+'/');await page.getByRole('button',{name:'Switch to dark theme'}).click();await page.screenshot({path:'mocks/home-dark.png',fullPage:true});
+await browser.close();

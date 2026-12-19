@@ -1,0 +1,16 @@
+---
+import { sections, sectionInfo, settings } from '../lib/content';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="/" aria-label={settings.title + ' home'}>{settings.title}<span aria-hidden="true">.</span></a>
+    <nav aria-label="Main navigation">
+      {sections.map((section) => <a class={'nav-link '+section} href={'/'+section+'/'} aria-current={path.startsWith('/'+section+'/') ? 'page' : undefined}>{sectionInfo[section].title}</a>)}
+    </nav>
+    <div class="header-actions">
+      <button class="quiet search-trigger js-only" data-search-open type="button" aria-label="Search"><span class="search-icon" aria-hidden="true"></span><span class="action-label">Search</span></button>
+      <button class="quiet theme-button js-only" data-theme-toggle type="button" aria-label="Toggle color theme"><span aria-hidden="true" class="theme-icon" data-theme-icon></span></button>
+    </div>
+  </div>
+</header>

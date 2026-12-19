@@ -1,0 +1,15 @@
+---
+import { type Entry, urlFor, entryDate, formatDate } from '../lib/content';
+interface Props { entry: Entry; compact?: boolean }
+const {entry, compact = false} = Astro.props;
+const date = entryDate(entry);
+---
+<li class:list={['entry-row',entry.collection,compact && 'compact']}>
+  <a class="entry-title" href={urlFor(entry)}>{entry.data.title}<span class="entry-arrow" aria-hidden="true">→</span></a>
+  {entry.collection === 'dictionary' ? <p>{entry.data.definition}</p> : <p>{entry.data.description}</p>}
+  <div class="entry-meta">
+    {entry.collection === 'projects' && entry.data.status && <span class="project-status"><span aria-hidden="true"></span>{entry.data.status}</span>}
+    {entry.collection !== 'dictionary' && date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}
+    {entry.collection === 'dictionary' && entry.data.aliases.length > 0 && <span data-pagefind-meta="aliases">{entry.data.aliases.join(' · ')}</span>}
+  </div>
+</li>

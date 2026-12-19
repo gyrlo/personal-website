@@ -1,0 +1,249 @@
+media:
+  input: content-media
+  output: /media
+content:
+  - name: profane
+    label: Profane
+    type: collection
+    path: src/content/profane
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+        description: "One concise sentence describing the entry."
+      - name: draft
+        type: boolean
+        default: true
+        description: "On: save privately. Off: publish when saved, with a publication date."
+      - name: published
+        type: date
+        description: "Required before publishing. Use the date of publication."
+      - name: updated
+        type: date
+      - name: eventDate
+        type: date
+        label: "Event date"
+      - name: language
+        type: string
+        default: "en"
+        description: "Language code, e.g. en or bg."
+      - name: tags
+        type: string
+        list: true
+      - name: related
+        type: string
+        list: true
+        description: "Exact Dictionary slugs, e.g. attention. Must exist before publishing."
+      - name: cover
+        type: image
+      - name: coverAlt
+        type: string
+        label: "Cover alternative text"
+      - name: references
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+          - name: note
+            type: text
+      - name: body
+        type: rich-text
+        description: "Write Markdown or use the visual editor. Link a term with [text](/dictionary/term-slug/)."
+  - name: sacred
+    label: Sacred
+    type: collection
+    path: src/content/sacred
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+        description: "One concise sentence describing the entry."
+      - name: draft
+        type: boolean
+        default: true
+        description: "On: save privately. Off: publish when saved, with a publication date."
+      - name: published
+        type: date
+        description: "Required before publishing. Use the date of publication."
+      - name: updated
+        type: date
+      - name: language
+        type: string
+        default: "en"
+        description: "Language code, e.g. en or bg."
+      - name: tags
+        type: string
+        list: true
+      - name: related
+        type: string
+        list: true
+        description: "Exact Dictionary slugs, e.g. attention. Must exist before publishing."
+      - name: cover
+        type: image
+      - name: coverAlt
+        type: string
+        label: "Cover alternative text"
+      - name: references
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+          - name: note
+            type: text
+      - name: body
+        type: rich-text
+        description: "Write Markdown or use the visual editor. Link a term with [text](/dictionary/term-slug/)."
+  - name: dictionary
+    label: Dictionary
+    type: collection
+    path: src/content/dictionary
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+        description: "One concise sentence describing the entry."
+      - name: draft
+        type: boolean
+        default: true
+        description: "On: save privately. Off: publish when saved, with a publication date."
+      - name: published
+        type: date
+        description: "Required before publishing. Use the date of publication."
+      - name: updated
+        type: date
+      - name: definition
+        type: text
+        required: true
+        description: "A short definition in your own words."
+      - name: aliases
+        type: string
+        list: true
+      - name: language
+        type: string
+        default: "en"
+        description: "Language code, e.g. en or bg."
+      - name: tags
+        type: string
+        list: true
+      - name: related
+        type: string
+        list: true
+        description: "Exact Dictionary slugs, e.g. attention. Must exist before publishing."
+      - name: cover
+        type: image
+      - name: coverAlt
+        type: string
+        label: "Cover alternative text"
+      - name: references
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+          - name: note
+            type: text
+      - name: body
+        type: rich-text
+        description: "Write Markdown or use the visual editor. Link a term with [text](/dictionary/term-slug/)."
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+        description: "One concise sentence describing the entry."
+      - name: draft
+        type: boolean
+        default: true
+        description: "On: save privately. Off: publish when saved, with a publication date."
+      - name: published
+        type: date
+        description: "Required before publishing. Use the date of publication."
+      - name: updated
+        type: date
+      - name: status
+        type: select
+        options: {"values": ["planned", "active", "maintained", "completed", "archived"]}
+      - name: period
+        type: string
+      - name: repository
+        type: string
+        description: "Optional HTTPS repository URL."
+      - name: liveUrl
+        type: string
+        description: "Optional HTTPS project URL."
+      - name: language
+        type: string
+        default: "en"
+        description: "Language code, e.g. en or bg."
+      - name: tags
+        type: string
+        list: true
+      - name: related
+        type: string
+        list: true
+        description: "Exact Dictionary slugs, e.g. attention. Must exist before publishing."
+      - name: cover
+        type: image
+      - name: coverAlt
+        type: string
+        label: "Cover alternative text"
+      - name: references
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+          - name: note
+            type: text
+      - name: body
+        type: rich-text
+        description: "Write Markdown or use the visual editor. Link a term with [text](/dictionary/term-slug/)."

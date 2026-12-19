@@ -1,0 +1,7 @@
+---
+import { settings } from '../lib/content';
+---
+<footer class="site-footer">
+  <span>{settings.author || settings.title}</span>
+  <div><a href="/rss.xml">RSS</a>{settings.contactUrl && <a href={settings.contactUrl}>Contact</a>}<a href="#top">Back to top ↑</a></div>
+</footer>

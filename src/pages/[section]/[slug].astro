@@ -1,0 +1,42 @@
+---
+import {render} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import {publishedEntries,sectionInfo,urlFor,formatDate,entryDate,linkedEntries,type Entry} from '../../lib/content';
+export async function getStaticPaths(){
+  const entries=await publishedEntries();
+  return entries.map(entry=>({params:{section:entry.collection,slug:entry.id},props:{entry,entries}}));
+}
+interface Props {entry:Entry;entries:Entry[]}
+const {entry,entries}=Astro.props;
+const {Content,headings}=await render(entry);
+const {data,collection}=entry;
+const related=entries.filter(e=>linkedEntries(entry).has(urlFor(e)));
+const backlinks=entries.filter(e=>e.id!==entry.id || e.collection!==entry.collection).filter(e=>linkedEntries(e).has(urlFor(entry)));
+const date=entryDate(entry);
+---
+<Base title={data.title} description={data.description} section={collection} lang={data.language} article date={data.published} image={data.cover || '/social.png'}>
+  <main id="main" class="article-shell">
+    <div class="article-layout">
+      <article class="article" data-pagefind-body data-pagefind-filter={'section:'+sectionInfo[collection].title}>
+        <header class="article-header">
+          <a class="eyebrow section-link" href={'/'+collection+'/'}>{sectionInfo[collection].title} <span aria-hidden="true">/</span></a>
+          <h1 data-pagefind-meta="title">{data.title}</h1>
+          <p class="article-deck">{data.description}</p>
+          <div class="article-meta">{date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}{collection==='projects' && data.status && <span>{data.status}</span>}{data.tags.map(tag=><span>{tag}</span>)}<button class="quiet js-only share-button" type="button" data-share>Share →</button></div>
+        </header>
+        <div id="entry-body" class="prose">
+          {data.cover && <figure><img src={data.cover} alt={data.coverAlt || ''} loading="lazy" decoding="async" /></figure>}
+          {collection==='dictionary' && <><div class="definition"><p class="eyebrow">Definition</p><p>{data.definition}</p></div>{data.aliases.length>0&&<p class="aliases" data-pagefind-meta="aliases">Also: {data.aliases.join(', ')}</p>}</>}
+          {collection==='projects' && <div class="project-links">{data.period && <span>{data.period}</span>}{data.repository&&<a href={data.repository}>Repository →</a>}{data.liveUrl&&<a href={data.liveUrl}>Live project →</a>}</div>}
+          <Content />
+          {data.references.length>0 && <section class="reference-list"><h2>Sources</h2><ul>{data.references.map(ref=><li><a href={ref.url}>{ref.title}</a>{ref.note&&<span> — {ref.note}</span>}</li>)}</ul></section>}
+        </div>
+        {(related.length>0 || backlinks.length>0) && <div class="connected" data-pagefind-ignore>
+          {related.length>0 && <section><h2>Connected entries</h2><ul>{related.map(e=><li><a href={urlFor(e)}>{e.data.title}</a><span>{sectionInfo[e.collection].title}</span></li>)}</ul></section>}
+          {backlinks.length>0 && <section><h2>Referenced by</h2><ul>{backlinks.map(e=><li><a href={urlFor(e)}>{e.data.title}</a><span>{sectionInfo[e.collection].title}</span></li>)}</ul></section>}
+        </div>}
+      </article>
+      {headings.filter(h=>h.depth===2||h.depth===3).length>=3 && <nav class="article-toc" aria-label="In this article"><p class="eyebrow">In this article</p>{headings.filter(h=>h.depth===2||h.depth===3).map(h=><a class:list={[h.depth===3&&'toc-child']} href={'#'+h.slug}>{h.text}</a>)}</nav>}
+    </div>
+  </main>
+</Base>

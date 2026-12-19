@@ -1,0 +1,41 @@
+Local verification excerpts, 2026-12-19
+--- clean reinstall ---
+
+added 489 packages in 29s
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   workerd@1.20261216.1 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+--- final full test run ---
+Result (31 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+✔ wiki-link creates canonical Markdown anchor (13.407776ms)
+✔ wiki-link does not mutate code or an existing link (4.623261ms)
+✔ literal unsupported wiki-link is not silently rewritten (1.051153ms)
+Verified 10 public entries, draft/demo exclusions, real routes and search assets.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(Use `node --trace-warnings ...` to show where the warning was created)
+(Use `node --trace-warnings ...` to show where the warning was created)
+  7 passed (6.3s)
+Result (31 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+Verified 0 public entries, draft/demo exclusions, real routes and search assets.
+--- fixture release ---
+Finished in 0.029 seconds
+Verified 0 public entries, draft/demo exclusions, real routes and search assets.
+Production fixture passed; fixture removed and clean output rebuilt.
+--- negative gates ---
+Broken published reference in /profane/negative-test/: /dictionary/missing-term/
+Error: Duplicate profane slug: negative-test in negative-test.md and negative-conflict.md
+--- local Wrangler dry run ---
+
+✨ Read 64 files from the assets directory /workspace/scratch/1b72c4a56c2e/personal-website/dist
+Total Upload: 0.31 KiB / gzip: 0.22 KiB
+No bindings found.
+--dry-run: exiting now.
