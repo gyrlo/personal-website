@@ -32,8 +32,9 @@ The restricted test environment could not download Playwright's standard browser
 ## Launch status — still required
 | Gate | Status | Responsibility |
 |---|---|---|
-| Final title/identity and content approval | PENDING | Owner |
-| GitHub owner repository and app authorization | PENDING | Agent with owner authorization |
+| Final title/identity and content approval | PASS | Owner approved Mind Dump and an empty launch |
+| GitHub owner repository | PASS | [Private repository](https://github.com/nydiokar/personal-website) |
+| Cloudflare and Pages CMS GitHub App access | PENDING | Owner grants access to the private repository during setup |
 | Cloudflare project, actual production hostname, deployment and rollback | PENDING | Agent with owner authorization |
 | Actual Pages CMS form round-trip, mobile draft/save, media upload and automated deploy | PENDING | Agent with owner authorization; no live account was available here |
 | Analytics dashboard and actual measured page view | PENDING | Agent with owner consent |
@@ -57,7 +58,6 @@ Verified on Linux ARM64 with Node 24.24.0, npm 11.21.3, Astro 7.5.2, Pagefind 1.
 | Draft, media and metadata | PASS locally | `npm run test:release-fixture` passed in a disposable copy. The published entry and image appeared, the draft and draft image stayed private, and RSS, sitemap and canonical/social checks passed. |
 | Deployment guard and static packaging | PASS locally | The guard accepted a stale canonical tag when the expected URL appeared elsewhere. It now compares the canonical tag directly, with regression coverage. The corrected guard accepted a production build with a disposable test hostname. Wrangler dry run read 66 static assets and found no bindings. |
 | Mobile Lighthouse | PASS locally for performance, accessibility and best practices | Lighthouse 13.9.1 on loopback showed a 0.225 article layout shift from font swaps. Preloading the two existing Latin variable fonts reduced the measured shift to 0. The rebuilt demo article scored 100 performance, 100 accessibility, 100 best practices and 63 SEO. The demo sets `noindex`. An empty local production fixture scored 96, 100, 100 and 100 respectively before the preload change. |
-| GitHub push and CI | BLOCKED | GitHub CLI is authenticated as `nydiokar`. The private repository destination awaits owner approval. |
-| Production acceptance | BLOCKED | Wrangler found no authenticated Cloudflare session. Final site identity, approved content or an approved empty launch, repository-scoped GitHub App access and analytics consent are pending. Live HTTPS, Pages CMS publishing, analytics collection and rollback remain unverified. No service charges were incurred. |
+| Production acceptance | BLOCKED | Cloudflare sign-in and repository-scoped GitHub App access are pending. The [first-launch guide](OPERATIONS.md#first-launch-on-cloudflare) walks through the owner setup. Live HTTPS, Pages CMS publishing, analytics collection and rollback remain unverified. No service charges were incurred. |
 
 See START-HERE.md and FOLLOW-UP-JOBS.md for the installer mandate and task ownership.

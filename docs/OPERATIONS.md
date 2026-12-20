@@ -3,6 +3,27 @@
 ## Runtime
 Node 24 LTS, npm, committed package-lock.json. No database or daemon in production. Astro static output is dist. Playwright and test browser are development-only.
 
+## First launch on Cloudflare
+
+Mind Dump is approved to launch with empty collections. Your public address will have the form `https://mind-dump.<your-subdomain>.workers.dev/`. Cloudflare provides the HTTPS address on Workers Free. The GitHub repository stays private. [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/)
+
+1. Sign in to your [Cloudflare dashboard](https://dash.cloudflare.com/) and select the account that should own the site. Open **Workers & Pages**. Find **Your subdomain** and note the value before `.workers.dev`. If prompted, register an available subdomain there. [Cloudflare workers.dev setup](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
+2. On GitHub, open [`src/config/site.json` on main](https://github.com/nydiokar/personal-website/blob/main/src/config/site.json), select the pencil icon, and replace the empty `siteUrl` with `https://mind-dump.<your-subdomain>.workers.dev/`, substituting your actual value. Commit the edit to `main`. The deploy check requires this real HTTPS URL before the first deployment.
+3. Back in **Workers & Pages**, select **Create application** and import an existing Git repository into **Workers**. If prompted, authorize Cloudflare in GitHub and give the Cloudflare app access to `nydiokar/personal-website` under **Only select repositories**. Select that repository. [Cloudflare dashboard setup](https://developers.cloudflare.com/workers/get-started/dashboard/), [Cloudflare GitHub integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/)
+4. Enter these settings before choosing **Deploy**. If a setting is needed after creation, find it under the Worker's **Settings → Build**. [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), [Cloudflare build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
+
+   | Setting | Value |
+   |---|---|
+   | Worker name | `mind-dump` |
+   | Production branch | `main` |
+   | Root directory | Repository root (`/`) |
+   | Build command | `npm run check:production && npm run build` |
+   | Deploy command | `npm run deploy:built` |
+   | Build environment variable | `NODE_VERSION=24` |
+
+5. After the deployment succeeds, open the URL Cloudflare shows for **workers.dev** under **Settings → Domains & Routes**. Enable that route there if needed. Confirm the homepage says **Mind Dump** and open `/robots.txt` and `/sitemap-index.xml` on the same host. Share the HTTPS homepage URL. If the build failed, open its log from **Deployments** and check the URL, Worker name, Node version, and commands above. [Cloudflare workers.dev setup](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
+6. To publish from your phone or browser, connect [Pages CMS](PUBLISHING.md#connect-the-editor). Analytics can be enabled separately from the Cloudflare dashboard after launch.
+
 ## GitHub and Cloudflare setup
 - Use an owner-approved **private** GitHub repository with main as production branch. Store no secrets. Ensure official Pages CMS GitHub App access is limited to this repository. Avoid mandatory PR rules preventing CMS commits; Cloudflare build validation is the release guard. Code changes can use PRs.
 - On the owner's Cloudflare Dashboard → Workers & Pages → Create application → import GitHub repository. Select the exact repository and main. Set project root to the repository root.

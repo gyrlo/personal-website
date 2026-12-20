@@ -16,5 +16,6 @@ await page.evaluate(async (settings)=>{
 },site);
 await page.screenshot({path:'public/social.png'});
 await page.setViewportSize({width:128,height:128});
-await page.evaluate(()=>{document.body.replaceChildren();document.body.style.cssText='background:#F4F2ED;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:0';const mark=document.createElement('div');mark.textContent='A.';mark.style.cssText='font:600 76px/1 "Source Serif 4 Variable",Georgia,serif;color:#426B75;letter-spacing:-.09em';document.body.append(mark);});
+const initial=Array.from(site.title.trim())[0] ?? 'A';
+await page.evaluate((initial)=>{document.body.replaceChildren();document.body.style.cssText='background:#F4F2ED;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:0';const mark=document.createElement('div');mark.textContent=initial+'.';mark.style.cssText='font:600 76px/1 "Source Serif 4 Variable",Georgia,serif;color:#426B75;letter-spacing:-.09em';document.body.append(mark);},initial);
 await page.screenshot({path:'public/favicon.png'});await browser.close();

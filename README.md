@@ -1,6 +1,9 @@
-# Personal archive
+# Mind Dump
 
 An installable Astro/TypeScript editorial website with a journal, an essay collection, an interconnected dictionary and a project directory.
+
+- [Give Mind Dump a public HTTPS address](docs/OPERATIONS.md#first-launch-on-cloudflare)
+- [Write, publish, and rename the site](docs/PUBLISHING.md)
 
 **To the implementing agent:** read [START-HERE.md](START-HERE.md) first. It is the deployment mandate, not just a description of the source. The original intent is in [docs/SPEC.md](docs/SPEC.md); actual implementation decisions and verification limits are in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md).
 
@@ -23,7 +26,7 @@ For source editing: `npm run dev` shows demonstration data; `npm run dev:clean` 
 ## Production
 
 1. Configure `src/config/site.json` with the owner-approved identity, actual HTTPS URL, optional contact URL and optional analytics token.
-2. Change `wrangler.json` Worker name to the owner-approved deployment identifier.
+2. Use `mind-dump`, the Worker name set in `wrangler.json`, when connecting Cloudflare.
 3. Put real Markdown in `src/content/{profane,sacred,dictionary,projects}/`; the Pages CMS editor manages these folders.
 4. Production output: `npm run build`. Demo fixtures live separately in `src/demo-content/` and are never loaded by production. Uploaded media lives in `content-media/`; only media referenced by a published item is exported.
 5. Connect GitHub to Cloudflare Workers static assets with the exact settings in [docs/OPERATIONS.md](docs/OPERATIONS.md). Do not deploy demo output.

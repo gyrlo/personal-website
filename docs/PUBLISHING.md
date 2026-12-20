@@ -1,6 +1,8 @@
 # Publishing guide — owner
 
-Once the agent has connected the private GitHub repository and Pages CMS, writing requires only the browser.
+## Connect the editor
+
+Sign in to [Pages CMS](https://app.pagescms.org/) with the GitHub account that has write access to `nydiokar/personal-website`. If asked to install the GitHub App, select **Only select repositories** and grant access to this repository. Open `personal-website` and select `main`. The repository already contains `.pages.yml`. Use the existing project and its four collections. Once Cloudflare is connected, saving to `main` starts a build. [Pages CMS quick start](https://pagescms.org/docs/quick-start/)
 
 ## Write and publish
 
@@ -12,6 +14,27 @@ Once the agent has connected the private GitHub repository and Pages CMS, writin
 6. On an existing item, edit and save to update. Set an updated date if useful. Toggle Draft back on and save to unpublish; wait for the deployment. Historical copies or external search caches are not automatically erased. If truly sensitive content was ever committed, follow specialist Git history/incident procedures; unpublishing is not deletion.
 
 No terminal, deployment click, manual Git operation or mandatory PR is necessary for routine entries.
+
+## Add content directly in GitHub
+
+Open the relevant folder under [`src/content`](https://github.com/nydiokar/personal-website/tree/main/src/content) and choose **Add file → Create new file**. Use `profane` for journal entries, `sacred` for essays and ideas, `dictionary` for your definitions, and `projects` for work you have done. Name the file with a stable ASCII slug such as `first-note.md` and commit to `main`. A draft Profane entry starts like this.
+
+```md
+---
+title: My first note
+description: One sentence about the note.
+draft: true
+language: en
+---
+
+Write your note here.
+```
+
+When ready to publish, set `draft: false` and add a `published` date in `YYYY-MM-DD` format in the frontmatter. `dictionary` entries also require a `definition` field. Place images in `content-media/` and reference them with `/media/filename.ext` in Markdown. Keep real writing in `src/content/`. The sample entries in `src/demo-content/` belong to the local demo.
+
+## Rename the site
+
+Edit `title` in [`src/config/site.json`](https://github.com/nydiokar/personal-website/blob/main/src/config/site.json) and commit to `main`. This changes the displayed name and page metadata. Leave `siteUrl` and the Worker name in `wrangler.json` as they are to keep your public URL. To update the branded social card and favicon too, run a local preview, then run `node scripts/make-media.mjs` in a second terminal and commit the regenerated files in `public/`.
 
 ## Link concepts and references
 
@@ -41,7 +64,7 @@ Open a published item and use Share to invoke a supported native share sheet or 
 
 ## When something fails
 
-- Check the Cloudflare Workers deployment status from the link supplied by the release agent. A failed build retains the previous successful release; check build logs.
+- In Cloudflare, open **Workers & Pages → mind-dump → Deployments**. A failed build retains the previous successful release. Open the failed deployment's build log to see what happened.
 - Confirm required fields, publication date, stable filename, referenced terms, and valid image paths.
 - If direct edits are not saved, check Pages CMS authorization/repository and branch access.
 - If publication still fails, give the failure log and entry filename to the maintenance agent. Do not paste credentials.
