@@ -14,6 +14,7 @@ tags:
   - agentic development
   - experimenting
 cover: /media/experiment-driven-development-with-agents.webp
+coverAlt: agentic team
 ---
 One recurring problem I encounter when developing software with AI agents is not their ability to produce working code, but their ability to reason consistently about the functionality as a whole. Individual components may work correctly while the logical relationships between them remain incomplete. Missing state transitions, unresolved workflows and inconsistent assumptions often become apparent only after deployment.
 
