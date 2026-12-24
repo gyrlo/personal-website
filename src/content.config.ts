@@ -31,7 +31,30 @@ function check<T extends typeof shared>(schema: T) {
     if (entry.cover && !entry.coverAlt) ctx.addIssue({code:'custom',path:['coverAlt'],message:'A cover requires alt text'});
   });
 }
-const load = (name: string) => glob({pattern:'**/*.md',base:(process.env.DEMO_MODE === '1' ? './src/demo-content/' : './src/content/')+name});
+const load = (name: string) => {
+  const demo = process.env.DEMO_MODE === '1';
+  const base = (demo ? './src/demo-content/' : './src/content/') + name;
+  const loader = glob({pattern:'**/*.md',base});
+  const emptyProductionWarning = `No files found matching "**/*.md" in directory "src/content/${name}"`;
+  return {
+    ...loader,
+    load: (context: Parameters<typeof loader.load>[0]) => loader.load({
+      ...context,
+      logger: new Proxy(context.logger, {
+        get(target, property, receiver) {
+          if (property === 'warn' && !demo) {
+            return (message: string) => {
+              if (message === emptyProductionWarning) return;
+              return target.warn(message);
+            };
+          }
+          const value = Reflect.get(target, property, receiver);
+          return typeof value === 'function' ? value.bind(target) : value;
+        },
+      }),
+    }),
+  };
+};
 export const collections = {
   profane: defineCollection({loader:load('profane'),schema:check(shared.extend({eventDate:optionalDay}))}),
   sacred: defineCollection({loader:load('sacred'),schema:check(shared)}),

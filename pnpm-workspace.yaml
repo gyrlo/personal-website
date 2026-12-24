@@ -1,0 +1,7 @@
+# Least privilege: dependency lifecycle (install/build) scripts are denied by default.
+# The committed lockfile requires none. On dependency updates, review with
+# `pnpm permissions list` and add only necessary, trusted packages to allowBuilds.
+allowBuilds: {}
+overrides:
+  'svgo>css-select': 7.0.0
+  'svgo>css-what': 8.1.0
