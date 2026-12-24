@@ -1,0 +1,56 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_OUTPUT_EXCMD	mixed	/number, pattern, mixed, or combineV2/
+!_TAG_OUTPUT_FILESEP	slash	/slash or backslash/
+!_TAG_OUTPUT_MODE	u-ctags	/u-ctags or e-ctags/
+!_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
+!_TAG_PROC_CWD	/home/cifran/dev/personal-website/	//
+!_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
+!_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
+!_TAG_PROGRAM_URL	https://ctags.io/	/official site/
+!_TAG_PROGRAM_VERSION	5.9.0	//
+collectionRoot	src/lib/content.ts	/^  const collectionRoot = resolve('src', demoMode ? 'demo-content' : 'content');$/;"	C	line:27	language:JavaScript
+demo	scripts/run.mjs	/^const demo=process.argv.includes('--demo');$/;"	C	line:3	language:JavaScript
+demo	scripts/validate-output.mjs	/^const demo=process.argv.includes('--demo');$/;"	C	line:2	language:JavaScript
+demoMode	src/lib/content.ts	/^export const demoMode = process.env.DEMO_MODE === '1';$/;"	C	line:14	language:JavaScript
+description	src/lib/content.ts	/^  dictionary:{title:'Dictionary',description:'An evolving vocabulary of foundational concepts.',/;"	p	line:19	language:JavaScript	class:sectionInfo.dictionary
+description	src/lib/content.ts	/^  profane:{title:'Profane',description:'What happened. Notes from the everyday.',singular:'Journ/;"	p	line:17	language:JavaScript	class:sectionInfo.profane
+description	src/lib/content.ts	/^  projects:{title:'Projects',description:'Independent work, experiments and things built.',singu/;"	p	line:20	language:JavaScript	class:sectionInfo.projects
+description	src/lib/content.ts	/^  sacred:{title:'Sacred',description:'Ideas, concepts and works worth sustained attention.',sing/;"	p	line:18	language:JavaScript	class:sectionInfo.sacred
+dictionary	src/lib/content.ts	/^  dictionary:{title:'Dictionary',description:'An evolving vocabulary of foundational concepts.',/;"	c	line:19	language:JavaScript	class:sectionInfo
+entries	src/lib/content.ts	/^  const entries = (await Promise.all(populatedSections.map(async (section) => await getCollectio/;"	C	line:29	language:JavaScript
+entryDate	src/lib/content.ts	/^export const entryDate = (e: Entry) => e.collection === 'profane' ? e.data.eventDate ?? e.data.p/;"	C	line:24	language:JavaScript
+env	scripts/run.mjs	/^const env={...process.env, DEMO_MODE:demo?'1':'0'};$/;"	C	line:4	language:JavaScript
+exec	scripts/run.mjs	/^const exec=(...args)=>run(pnpm,['exec','--',...args]);$/;"	C	line:7	language:JavaScript
+files	scripts/validate-output.mjs	/^const files=[];$/;"	C	line:3	language:JavaScript
+formatDate	src/lib/content.ts	/^export const formatDate = (date: Date | undefined) => date ? new Intl.DateTimeFormat('en-GB',{da/;"	C	line:23	language:JavaScript
+manifest	scripts/validate-output.mjs	/^const manifest=JSON.parse(await readFile('dist\/preview-index.json','utf8'));$/;"	C	line:12	language:JavaScript
+mode	scripts/run.mjs	/^const mode=process.argv[2];$/;"	C	line:2	language:JavaScript
+path	src/lib/content.ts	/^    const path = urlFor(entry);$/;"	C	line:34	language:JavaScript
+path	src/lib/content.ts	/^  const path = href.split(\/[?#]\/)[0]?.replace(\/\\\/+$\/, '') + '\/';$/;"	C	line:46	language:JavaScript
+pnpm	scripts/run.mjs	/^const pnpm=process.platform==='win32'?'pnpm.cmd':'pnpm';$/;"	C	line:5	language:JavaScript
+populatedSections	src/lib/content.ts	/^  const populatedSections = sections.filter(section => globSync('**\/*.md', {cwd:resolve(collect/;"	C	line:28	language:JavaScript
+profane	src/lib/content.ts	/^  profane:{title:'Profane',description:'What happened. Notes from the everyday.',singular:'Journ/;"	c	line:17	language:JavaScript	class:sectionInfo
+projects	src/lib/content.ts	/^  projects:{title:'Projects',description:'Independent work, experiments and things built.',singu/;"	c	line:20	language:JavaScript	class:sectionInfo
+publicEntry	src/lib/content.ts	/^const publicEntry = (e: Entry) => !e.data.draft && (!e.data.demo || demoMode);$/;"	C	line:25	language:JavaScript
+result	src/lib/content.ts	/^  const result = entries.filter(publicEntry);$/;"	C	line:30	language:JavaScript
+route	scripts/validate-output.mjs	/^  const route=entry.path.replace(\/^\\\/\/,'')+'index.html';if(!files.includes('dist\/'+route))t/;"	C	line:14	language:JavaScript
+run	scripts/run.mjs	/^function run(command,args){const result=spawnSync(command,args,{stdio:'inherit',env,shell:proces/;"	f	line:6	language:JavaScript
+sacred	src/lib/content.ts	/^  sacred:{title:'Sacred',description:'Ideas, concepts and works worth sustained attention.',sing/;"	c	line:18	language:JavaScript	class:sectionInfo
+sectionInfo	src/lib/content.ts	/^export const sectionInfo = {$/;"	c	line:16	language:JavaScript
+sections	src/lib/content.ts	/^export const sections = ['profane','sacred','dictionary','projects'] as const;$/;"	C	line:11	language:JavaScript
+settings	src/lib/content.ts	/^export const settings = site;$/;"	C	line:15	language:JavaScript
+singular	src/lib/content.ts	/^  dictionary:{title:'Dictionary',description:'An evolving vocabulary of foundational concepts.',/;"	p	line:19	language:JavaScript	class:sectionInfo.dictionary
+singular	src/lib/content.ts	/^  profane:{title:'Profane',description:'What happened. Notes from the everyday.',singular:'Journ/;"	p	line:17	language:JavaScript	class:sectionInfo.profane
+singular	src/lib/content.ts	/^  projects:{title:'Projects',description:'Independent work, experiments and things built.',singu/;"	p	line:20	language:JavaScript	class:sectionInfo.projects
+singular	src/lib/content.ts	/^  sacred:{title:'Sacred',description:'Ideas, concepts and works worth sustained attention.',sing/;"	p	line:18	language:JavaScript	class:sectionInfo.sacred
+text	scripts/validate-output.mjs	/^ const text=await readFile(file,'utf8');$/;"	C	line:8	language:JavaScript
+textFiles	scripts/validate-output.mjs	/^const textFiles=files.filter(path=>\/\\.(html|xml|json|txt)$\/.test(path));$/;"	C	line:6	language:JavaScript
+title	src/lib/content.ts	/^  dictionary:{title:'Dictionary',description:'An evolving vocabulary of foundational concepts.',/;"	p	line:19	language:JavaScript	class:sectionInfo.dictionary
+title	src/lib/content.ts	/^  profane:{title:'Profane',description:'What happened. Notes from the everyday.',singular:'Journ/;"	p	line:17	language:JavaScript	class:sectionInfo.profane
+title	src/lib/content.ts	/^  projects:{title:'Projects',description:'Independent work, experiments and things built.',singu/;"	p	line:20	language:JavaScript	class:sectionInfo.projects
+title	src/lib/content.ts	/^  sacred:{title:'Sacred',description:'Ideas, concepts and works worth sustained attention.',sing/;"	p	line:18	language:JavaScript	class:sectionInfo.sacred
+tree	src/lib/content.ts	/^  const tree = unified().use(remarkParse).use(remarkGfm).parse(entry.body ?? '');$/;"	C	line:79	language:JavaScript
+tree	src/lib/content.ts	/^  const tree = unified().use(remarkParse).use(remarkGfm).use(remarkWikiLinks).runSync(unified()./;"	C	line:51	language:JavaScript
+urlFor	src/lib/content.ts	/^export const urlFor = (entry: Entry) => '\/' + entry.collection + '\/' + entry.id + '\/';$/;"	C	line:22	language:JavaScript
+walk	scripts/validate-output.mjs	/^async function walk(dir){for(const name of await readdir(dir)){const path=dir+'\/'+name;if((awai/;"	f	line:4	language:JavaScript
