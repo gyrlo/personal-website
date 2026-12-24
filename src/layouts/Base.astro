@@ -14,7 +14,6 @@ const { title,description=settings.description,section,lang='en',article=false,d
 const pageTitle = title ? title + ' — ' + settings.title : settings.title;
 const canonical = settings.siteUrl ? new URL(Astro.url.pathname,settings.siteUrl).href : undefined;
 const socialImage = settings.siteUrl ? new URL(image,settings.siteUrl).href : undefined;
-const token = settings.analyticsToken;
 ---
 <!doctype html>
 <html lang={lang} data-section={section}>
@@ -36,7 +35,6 @@ const token = settings.analyticsToken;
   <script is:inline>
     (()=>{try{const choice=localStorage.getItem('archive-theme');document.documentElement.dataset.theme=choice==='dark'||choice==='light'?choice:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{}document.documentElement.classList.add('js')})();
   </script>
-  {token && !demoMode && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token})}></script>}
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>

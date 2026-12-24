@@ -2,9 +2,9 @@ import { spawnSync } from 'node:child_process';
 const mode=process.argv[2];
 const demo=process.argv.includes('--demo');
 const env={...process.env, DEMO_MODE:demo?'1':'0'};
-const npm=process.platform==='win32'?'npm.cmd':'npm';
+const pnpm=process.platform==='win32'?'pnpm.cmd':'pnpm';
 function run(command,args){const result=spawnSync(command,args,{stdio:'inherit',env,shell:process.platform==='win32'});if(result.status!==0)process.exit(result.status??1);}
-const exec=(...args)=>run(npm,['exec','--',...args]);
+const exec=(...args)=>run(pnpm,['exec','--',...args]);
 if(mode==='build'){
   run(process.execPath,['scripts/preflight.mjs',...(demo?['--demo']:[])]);
   exec('astro','build');

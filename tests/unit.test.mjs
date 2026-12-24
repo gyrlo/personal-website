@@ -24,9 +24,8 @@ test('release guard requires the configured URL in the canonical tag',()=>{
   const write = (path, value) => writeFileSync(join(dir.path,path),value);
   mkdirSync(join(dir.path,'src/config'),{recursive:true});
   mkdirSync(join(dir.path,'dist'));
-  const url = 'https://new-site.workers.dev/';
+  const url = 'https://new-site.vercel.app/';
   write('src/config/site.json',JSON.stringify({siteUrl:url}));
-  write('wrangler.json',JSON.stringify({name:'archive'}));
   write('dist/robots.txt','User-agent: *\nAllow: /');
   write('dist/preview-index.json','[]');
   const check = () => spawnSync(process.execPath,[fileURLToPath(new URL('../scripts/release-check.mjs',import.meta.url)),'--built'],{cwd:dir.path,encoding:'utf8'});

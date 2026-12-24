@@ -1,4 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { globSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
@@ -22,7 +24,9 @@ export const formatDate = (date: Date | undefined) => date ? new Intl.DateTimeFo
 export const entryDate = (e: Entry) => e.collection === 'profane' ? e.data.eventDate ?? e.data.published : e.data.updated ?? e.data.published;
 const publicEntry = (e: Entry) => !e.data.draft && (!e.data.demo || demoMode);
 export async function publishedEntries(): Promise<Entry[]> {
-  const entries = (await Promise.all(sections.map(async (section) => await getCollection(section)))).flat() as Entry[];
+  const collectionRoot = resolve('src', demoMode ? 'demo-content' : 'content');
+  const populatedSections = sections.filter(section => globSync('**/*.md', {cwd:resolve(collectionRoot, section)}).length > 0);
+  const entries = (await Promise.all(populatedSections.map(async (section) => await getCollection(section)))).flat() as Entry[];
   const result = entries.filter(publicEntry);
   const known = new Set<string>();
   for (const entry of result) {

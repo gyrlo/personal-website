@@ -162,7 +162,7 @@ General websites cannot reliably be embedded in arbitrary iframes: response secu
 
 | Layer | Decision |
 |---|---|
-| Runtime/toolchain | Supported Node.js LTS, TypeScript strict, npm with committed lockfile |
+| Runtime/toolchain | Supported Node.js LTS, TypeScript strict, pnpm (version-pinned in package.json) with committed `pnpm-lock.yaml` |
 | Framework | Current stable Astro, static output with Content Collections |
 | Authoring | Markdown + YAML frontmatter; static Astro components for presentation |
 | Styling | CSS design tokens, component CSS; no mandatory UI component framework |
@@ -170,8 +170,8 @@ General websites cannot reliably be embedded in arbitrary iframes: response secu
 | Search | Pagefind, indexed after Astro build |
 | CMS | Hosted Pages CMS configured with .pages.yml |
 | Source control | Owner-controlled GitHub repository, preferably private so unpublished drafts stay private |
-| Hosting | Cloudflare Workers static assets with Git-connected builds |
-| Analytics | Cloudflare Web Analytics |
+| Hosting | Vercel static output from Git-connected builds |
+| Analytics | No provider configured |
 | Distribution | RSS, sitemap, canonical URLs, Open Graph and card metadata |
 
 Use supported stable dependencies at implementation time and document the actual versions. Do not choose a full-stack framework or Worker compute path for functionality that can be handled by static output and browser interactions.
@@ -180,10 +180,10 @@ Repository structure (illustrative, adapt to current Astro conventions):
 - src/content/ (four collections), src/content.config.ts
 - src/pages/, src/layouts/, src/components/, src/styles/, src/lib/
 - public/media/, public/fonts/
-- tests/, .pages.yml, wrangler configuration, lockfile, CI workflow
+- tests/, .pages.yml, Vercel configuration, lockfile, CI workflow
 - README.md, docs/PUBLISHING.md, docs/OPERATIONS.md, docs/ACCEPTANCE.md
 
-Required scripts: npm ci; npm run dev; npm run check (types, content and link validation); npm run build (including search indexing); npm run preview; npm run test (focused integration/interaction tests). Keep reproducible local and production commands identical where possible.
+Required scripts: pnpm install --frozen-lockfile; pnpm run dev; pnpm run check (types, content and link validation); pnpm run build (including search indexing); pnpm run preview; pnpm test (focused integration/interaction tests). Keep reproducible local and production commands identical where possible.
 
 ## 6. Publishing and editorial operations
 
@@ -196,7 +196,7 @@ Publishing sequence:
 3. Create/edit item using the corresponding form, write body, attach images, add links.
 4. Save as a draft (draft flag true) or publish (draft false, valid published date).
 5. CMS commits to the configured production branch (normally main).
-6. Cloudflare sees the push, builds, validates, and deploys the site automatically.
+6. Vercel sees the push, builds, validates, and deploys the site automatically.
 7. Published entry is reachable at its permalink, index, search, feed and share metadata as applicable.
 
 Distinguish local unsaved CMS edits from durable saved drafts. Do not rely on unsaved browser storage as the only draft mechanism. A saved draft in a private repository must not leak into public generated output. Unpublish by changing the draft flag or removing publication status; verify removal from every discovery surface. For ordinary publishing, no branch approval, shell commands, or extra deployment click should be necessary.
@@ -207,12 +207,12 @@ Provide a one-page publisher guide with screenshots or verified steps for creati
 
 ## 7. Deployment, SEO, analytics and operating cost
 
-- Create or use an owner-controlled GitHub repository. Do not publish under an agent's identity. Connect Cloudflare Workers to it using static assets and the build output directory. Set production branch and explicit build/deploy commands according to the current official integration.
+- Create or use an owner-controlled GitHub repository. Do not publish under an agent's identity. Connect Vercel to it using static output in `dist/`. Set the production branch and explicit install/build/output commands in `vercel.json`.
 - CI/deployment must fail on invalid schemas or broken explicit internal links, and should retain the last successful production deployment. Avoid branch rules that make the CMS's direct content commit workflow impossible; make code changes reviewable on separate branches.
 - Provide a public HTTPS preview/production URL on the provider subdomain until the owner supplies an approved domain. If authorized, attach custom domain and verify HTTPS, canonical host and redirects. Never purchase or transfer a domain or activate paid billing without explicit approval.
 - Set one canonical URL per public entry; semantic document headings, sensible titles/descriptions, robots policy and sitemap. Generate RSS for written content with a global feed (optionally per Profane/Sacred); do not expose drafts.
 - Generate predictable social preview metadata per published entry: title, description, canonical URL, absolute preview image URL and social card metadata. Provide a locally hosted brand fallback image; optionally generate title/section-specific OG images at build time if reliable and low maintenance. Test actual rendered tags, not only UI labels.
-- Enable Cloudflare Web Analytics where the owner authorizes it. Provide basic page views, visits, top pages, referral data where available and basic performance measurements. No visitor profiling, ad trackers or unnecessary cookies. Verify dashboard or captured real analytics event with appropriate authorization; account for blockers and sampling.
+- Analytics is not part of this deployment configuration. Do not add a tracking provider without owner direction.
 - No recurring cost beyond domain registration within verified free usage limits. Record actual current plan, limits and any billing risk. Stop for owner approval before any cost-incurring change.
 
 ## 8. Execution milestones and acceptance gates
@@ -236,7 +236,7 @@ Acceptance:
 Wire CI, CMS, deployment, domain fallback, analytics, RSS, sitemap and social metadata. Conduct a real end-to-end publishing test using an authorized test item or staging branch.
 
 Acceptance:
-- Clean clone: npm ci, check, build, preview, test succeed. Verify static output and source repository have no secrets.
+- Clean clone: pnpm install --frozen-lockfile, check, build, preview, test succeed. Verify static output and source repository have no secrets.
 - Browser CMS: create a durable draft from mobile-width UI; verify draft absent from production artifacts. Publish it by the intended single editorial action; verify commit, successful deploy and permalink, search, feed, preview metadata. Edit and unpublish, verify discovery surfaces. Remove test content before public launch.
 - Confirm actual production URL, HTTPS, mobile layout, no unintended horizontal scrolling, console errors, broken images, broken internal links, or major automated accessibility violations.
 - Target WCAG 2.2 AA; test keyboard/focus order, contrast, zoom/reflow, labels, reduced motion and panel interaction. Aim for Lighthouse production mobile scores ≥90 Performance and ≥95 Accessibility/Best Practices/SEO on representative pages under stated conditions. Record actual scores, investigate misses, and do not claim guarantees.
@@ -263,9 +263,8 @@ The proposed fonts, color tokens, content field names, static search library and
 
 Verify current documentation when implementing:
 - Astro content collections and Markdown: https://docs.astro.build/en/guides/content-collections/ ; https://docs.astro.build/en/guides/markdown-content/
-- Astro deployment to Cloudflare: https://docs.astro.build/en/guides/deploy/cloudflare/
-- Cloudflare Git-connected Workers builds: https://developers.cloudflare.com/workers/ci-cd/builds/
-- Cloudflare pricing and analytics: https://developers.cloudflare.com/workers/platform/pricing/ ; https://developers.cloudflare.com/web-analytics/about/
+- Vercel build settings: https://vercel.com/docs/builds/configure-a-build
+- Vercel project configuration: https://vercel.com/docs/project-configuration/vercel-json
 - Pages CMS configuration and publishing: https://pagescms.org/docs/ ; https://pagescms.org/docs/how-it-works/
 - Pagefind search: https://pagefind.app/docs/
 - Wikimedia APIs: https://www.mediawiki.org/wiki/Wikimedia_REST_API/en ; https://www.mediawiki.org/wiki/API:Action_API/en

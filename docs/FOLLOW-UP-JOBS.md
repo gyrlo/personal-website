@@ -7,9 +7,9 @@ These jobs are a handoff queue, not automated tasks already scheduled. Run in de
 | J0 | Agent | Package | Reconstitute, build, browser-test; inspect demo | Clean dependency install + check, unit, browser, production build evidence |
 | J1 | Owner | J0 | Approve identity, launch content, domain if desired | One decision packet; no domain purchase required |
 | J2 | Agent / owner authorization | J0, J1 | Create/private GitHub repository or connect existing owner repository | Verified remote + commit; scoped permissions |
-| J3 | Agent / owner authorization | J2 | Cloudflare static Workers deployment with Git integration | HTTPS URL, clean production output, automatic push-to-deploy evidence |
+| J3 | Agent / owner authorization | J2 | Vercel static deployment with Git integration | HTTPS URL, clean production output, automatic push-to-deploy evidence |
 | J4 | Agent / owner authorization | J2 | Connect hosted Pages CMS; verify all four forms and Markdown/source-mode link preservation | Real draft → save → Git → deploy → publish → unpublish test |
-| J5 | Agent / owner consent | J3 | Web Analytics | Configuration + observed event or explicit pending |
+| J5 | Optional, owner-directed | J3 | Analytics | No provider configured; add only if requested |
 | J6 | Agent | J3,J4 | Launch acceptance: real references, accessibility, mobile, performance, links, metadata, rollback | Signed-off evidence including actual Lighthouse scores or stated test limitations |
 | J7 | Owner | J6 | Approve final live identity/content | Approval; no agent-authored fictional writings |
 | J8 | Agent | J7 | Final deployment + concise handoff | Real URLs, publisher guide and actual plan/cost |
@@ -26,8 +26,8 @@ These jobs are a handoff queue, not automated tasks already scheduled. Run in de
 
 ## Owner actions in plain language
 1. Give the agent the chosen title, optional name/contact and any initial real content (or permit an empty release).
-2. Approve access in the official GitHub, Cloudflare and Pages CMS login/authorization screens if needed.
+2. Approve access in the official GitHub, Vercel and Pages CMS login/authorization screens if needed.
 3. Review the real preview and approve publication.
-4. Decide if you want to pay for a custom domain. The free workers.dev URL is sufficient.
+4. Decide if you want to configure a custom domain. The Vercel-provided HTTPS URL is sufficient.
 
 The agent handles commands, code, deployment wiring, tests, bugs, actual config and documentation. No credentials in chat.

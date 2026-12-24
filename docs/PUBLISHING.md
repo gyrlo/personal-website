@@ -2,7 +2,7 @@
 
 ## Connect the editor
 
-Sign in to [Pages CMS](https://app.pagescms.org/) with the GitHub account that has write access to `nydiokar/personal-website`. If asked to install the GitHub App, select **Only select repositories** and grant access to this repository. Open `personal-website` and select `main`. The repository already contains `.pages.yml`. Use the existing project and its four collections. Once Cloudflare is connected, saving to `main` starts a build. [Pages CMS quick start](https://pagescms.org/docs/quick-start/)
+Sign in to [Pages CMS](https://app.pagescms.org/) with the GitHub account that has write access to `nydiokar/personal-website`. If asked to install the GitHub App, select **Only select repositories** and grant access to this repository. Open `personal-website` and select `main`. The repository already contains `.pages.yml`. Use the existing project and its four collections. Saving to the production branch starts a Vercel build. [Pages CMS quick start](https://pagescms.org/docs/quick-start/)
 
 ## Write and publish
 
@@ -10,7 +10,7 @@ Sign in to [Pages CMS](https://app.pagescms.org/) with the GitHub account that h
 2. Select the collection. Create a new item, write the title and concise description. In Dictionary, add your own short definition; in Projects, optionally add status and external links.
 3. Write in the visual editor. Use Source mode when you need exact Markdown. Choose language `en` or `bg` for the text. If the editor requests a filename, use a unique ASCII kebab-case name such as `my-first-note.md`. This name is the permalink; renaming it changes the permalink.
 4. Keep **Draft** on, then save. This makes a durable draft in your private repository (not only browser memory). A build may occur, but the post and uploaded unpublished image remain excluded from public output.
-5. To publish, set the publication date and switch Draft off, then save. Pages CMS commits to main. Cloudflare rebuilds the site automatically. After a successful deployment, visit the entry's URL or home/section index.
+5. To publish, set the publication date and switch Draft off, then save. Pages CMS commits to main. Vercel rebuilds the site automatically. After a successful deployment, visit the entry's URL or home/section index.
 6. On an existing item, edit and save to update. Set an updated date if useful. Toggle Draft back on and save to unpublish; wait for the deployment. Historical copies or external search caches are not automatically erased. If truly sensitive content was ever committed, follow specialist Git history/incident procedures; unpublishing is not deletion.
 
 No terminal, deployment click, manual Git operation or mandatory PR is necessary for routine entries.
@@ -34,7 +34,7 @@ When ready to publish, set `draft: false` and add a `published` date in `YYYY-MM
 
 ## Rename the site
 
-Edit `title` in [`src/config/site.json`](https://github.com/nydiokar/personal-website/blob/main/src/config/site.json) and commit to `main`. This changes the displayed name and page metadata. Leave `siteUrl` and the Worker name in `wrangler.json` as they are to keep your public URL. To update the branded social card and favicon too, run a local preview, then run `node scripts/make-media.mjs` in a second terminal and commit the regenerated files in `public/`.
+Edit `title` in [`src/config/site.json`](https://github.com/nydiokar/personal-website/blob/main/src/config/site.json) and commit to `main`. This changes the displayed name and page metadata. Leave `siteUrl` as the Vercel production URL to keep canonical links correct. To update the branded social card and favicon too, run a local preview, then run `node scripts/make-media.mjs` in a second terminal and commit the regenerated files in `public/`.
 
 ## Link concepts and references
 
@@ -64,7 +64,7 @@ Open a published item and use Share to invoke a supported native share sheet or 
 
 ## When something fails
 
-- In Cloudflare, open **Workers & Pages → mind-dump → Deployments**. A failed build retains the previous successful release. Open the failed deployment's build log to see what happened.
+- In Vercel, open the project **Deployments** page. A failed build does not replace the current production deployment. Open the failed deployment's build log to see what happened.
 - Confirm required fields, publication date, stable filename, referenced terms, and valid image paths.
 - If direct edits are not saved, check Pages CMS authorization/repository and branch access.
 - If publication still fails, give the failure log and entry filename to the maintenance agent. Do not paste credentials.
