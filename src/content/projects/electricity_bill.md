@@ -4,7 +4,7 @@ description: >-
   An investigation into rising electricity bills using historical consumption,
   tariff and weather data, evolving into a privacy-first household energy
   analysis tool.
-draft: true
+draft: false
 published: 2026-12-25
 updated: 2026-12-25
 status: active
