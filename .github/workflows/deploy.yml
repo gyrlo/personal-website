@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      payload:
+        description: Sent by the Republish site button in Pages CMS; unused
+        required: false
+        type: string
 
 permissions:
   contents: read

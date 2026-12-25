@@ -6,7 +6,7 @@ const date = entryDate(entry);
 ---
 <li class:list={['entry-row',entry.collection,compact && 'compact']}>
   <a class="entry-title" href={urlFor(entry)}>{entry.data.title}<span class="entry-arrow" aria-hidden="true">→</span></a>
-  {entry.collection === 'dictionary' ? <p>{entry.data.definition}</p> : <p>{entry.data.description}</p>}
+  {entry.collection === 'dictionary' ? <p>{entry.data.definition ?? entry.data.description}</p> : <p>{entry.data.description}</p>}
   <div class="entry-meta">
     {entry.collection === 'projects' && entry.data.status && <span class="project-status"><span aria-hidden="true"></span>{entry.data.status}</span>}
     {entry.collection !== 'dictionary' && date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}

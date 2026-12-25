@@ -68,7 +68,7 @@ export function sortEntries(entries: Entry[], section: Section): Entry[] {
 export function previewFor(e: Entry) {
   return {
     path: urlFor(e), title:e.data.title, section:e.collection,
-    description:e.collection === 'dictionary' ? e.data.definition : e.data.description,
+    description:e.collection === 'dictionary' ? e.data.definition ?? e.data.description : e.data.description,
     aliases:e.collection === 'dictionary' ? e.data.aliases : [],
   };
 }
@@ -79,6 +79,9 @@ export function entryMedia(entry: Entry): Set<string> {
   const tree = unified().use(remarkParse).use(remarkGfm).parse(entry.body ?? '');
   visit(tree, ['image','definition'], (node: any) => {
     if(typeof node.url === 'string' && node.url.startsWith('/media/')) paths.add(node.url);
+  });
+  visit(tree, 'html', (node: any) => {
+    for (const match of node.value.matchAll(/<img\b[^>]*?\ssrc\s*=\s*["']?(\/media\/[^"'\s>]+)/gi)) paths.add(match[1]);
   });
   return paths;
 }

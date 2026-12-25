@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { toSlug } from './lib/slug.mjs';
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const day = z.coerce.date();
@@ -23,18 +24,18 @@ const shared = z.object({
   cover: z.preprocess(blank, media.optional()),
   coverAlt: optionalText,
   references: z.array(reference).default([]),
-  related: z.array(slug).default([]),
+  related: z.array(z.string().transform(toSlug).pipe(slug)).default([]),
 });
 function check<T extends typeof shared>(schema: T) {
   return schema.superRefine((entry, ctx) => {
     if (!entry.draft && !entry.published) ctx.addIssue({code:'custom',path:['published'],message:'Published date is required to publish'});
-    if (entry.cover && !entry.coverAlt) ctx.addIssue({code:'custom',path:['coverAlt'],message:'A cover requires alt text'});
+    if (!entry.draft && entry.cover && !entry.coverAlt) ctx.addIssue({code:'custom',path:['coverAlt'],message:'A cover requires alt text'});
   });
 }
 const load = (name: string) => {
   const demo = process.env.DEMO_MODE === '1';
   const base = (demo ? './src/demo-content/' : './src/content/') + name;
-  const loader = glob({pattern:'**/*.md',base});
+  const loader = glob({pattern:'**/*.md',base,generateId:({entry,data})=>typeof data.slug==='string'&&data.slug?data.slug:toSlug(entry.replace(/\.md$/,''))});
   const emptyProductionWarning = `No files found matching "**/*.md" in directory "src/content/${name}"`;
   return {
     ...loader,
@@ -59,7 +60,7 @@ export const collections = {
   profane: defineCollection({loader:load('profane'),schema:check(shared.extend({eventDate:optionalDay}))}),
   sacred: defineCollection({loader:load('sacred'),schema:check(shared)}),
   dictionary: defineCollection({loader:load('dictionary'),schema:check(shared.extend({
-    definition:z.string().trim().min(1), aliases:z.array(z.string()).default([]),
+    definition:optionalText, aliases:z.array(z.string()).default([]),
   }))}),
   projects: defineCollection({loader:load('projects'),schema:check(shared.extend({
     status:z.preprocess(blank,z.enum(['planned','active','maintained','completed','archived']).optional()),

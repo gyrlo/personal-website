@@ -1,249 +1,251 @@
+# Editor guide: docs/PUBLISHING.md. Reference: https://pagescms.org/docs/reference/
+settings:
+  content:
+    # Keep front matter keys the form does not show, such as a pinned `slug`.
+    merge: true
+
 media:
+  label: Images
   input: content-media
   output: /media
+  rename: safe
+  # Keep in step with src/lib/media-types.json; the build rejects anything else.
+  extensions: [jpg, jpeg, png, webp, avif, gif, svg]
+
+actions:
+  - name: republish
+    label: Republish site
+    icon: Rocket01
+    workflow: deploy.yml
+    cancelable: false
+    confirm:
+      title: Republish the site?
+      message: Saving already publishes automatically. Use this to retry, or to check that the site still builds.
+      button: Republish
+
+components:
+  title:
+    type: string
+    label: Title
+    required: true
+    description: "The web address is created from the first saved title and stays the same if you edit the title later."
+  description:
+    type: text
+    label: Description
+    required: true
+    description: "One concise sentence, shown in lists, search and link previews."
+  body:
+    type: rich-text
+    label: Text
+    description: "Type `/` for headings, images, tables and code blocks. To link a Dictionary term, link the words to `/dictionary/term-name/`."
+    options:
+      # Wiki links, display formulas and footnotes pass through visual edits unchanged.
+      preserve:
+        - { start: "[[", end: "]]" }
+        - { start: "$$", end: "$$" }
+        - { start: "[^", end: "]" }
+  draft:
+    type: boolean
+    label: Unpublished draft
+    default: true
+    description: "**On:** saved, but kept off the site. **Off:** goes live a minute or two after you save."
+  published:
+    type: date
+    label: Publication date
+    description: "Starts as today. If you publish an older draft, change it to the day it goes live."
+  updated:
+    type: date
+    label: Revised on
+    default: ""
+    description: "Optional. Set only after a substantial revision."
+  tags:
+    type: string
+    label: Tags
+    list: true
+  cover:
+    type: image
+    label: Cover image
+  coverAlt:
+    type: string
+    label: Cover image description
+    description: "Needed to publish with a cover. Say what the image shows, for readers who cannot see it."
+  related:
+    type: reference
+    label: Related Dictionary terms
+    description: "Choose published terms. A link to a draft term stops the site from updating."
+    options:
+      collection: dictionary
+      multiple: true
+      value: "{basename}"
+      label: "{primary}"
+      search: fields.title,fields.aliases
+  references:
+    type: object
+    label: Sources
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{fields.title}"
+    fields:
+      - name: title
+        label: Source title
+        type: string
+        required: true
+      - name: url
+        label: Web address
+        component: webAddress
+        required: true
+      - name: note
+        label: Note
+        type: text
+  language:
+    type: select
+    label: Language
+    default: en
+    options:
+      values:
+        - { value: en, label: English }
+        - { value: bg, label: Bulgarian }
+  webAddress:
+    type: string
+    pattern:
+      regex: "^https?://\\S+$"
+      message: Enter a full address starting with https://
+
 content:
   - name: profane
     label: Profane
     type: collection
     path: src/content/profane
-    format: yaml-frontmatter
-    filename:
-      template: "{primary}.md"
-      field: create
+    filename: "{primary}.md"
+    subfolders: false
+    create: { label: New journal entry }
+    operations: { rename: false }
+    view:
+      fields: [title, draft, published]
+      sort: [published, title]
+      search: [title, description, tags]
+      default: { sort: published, order: desc }
     fields:
-      - name: title
-        type: string
-        required: true
-      - name: description
-        type: text
-        required: true
-        description: "One concise sentence describing the entry."
-      - name: draft
-        type: boolean
-        default: true
-        description: "On: save privately. Off: publish when saved, with a publication date."
-      - name: published
-        type: date
-        description: "Required before publishing. Use the date of publication."
-      - name: updated
-        type: date
+      - { name: title, component: title }
+      - { name: description, component: description }
+      - { name: body, component: body }
+      - { name: draft, component: draft }
+      - { name: published, component: published }
       - name: eventDate
+        label: Event date
         type: date
-        label: "Event date"
-      - name: language
-        type: string
-        default: "en"
-        description: "Language code, e.g. en or bg."
-      - name: tags
-        type: string
-        list: true
-      - name: related
-        type: string
-        list: true
-        description: "Exact Dictionary slugs, e.g. attention. Must exist before publishing."
-      - name: cover
-        type: image
-      - name: coverAlt
-        type: string
-        label: "Cover alternative text"
-      - name: references
-        type: object
-        list: true
-        fields:
-          - name: title
-            type: string
-            required: true
-          - name: url
-            type: string
-            required: true
-          - name: note
-            type: text
-      - name: body
-        type: rich-text
-        description: "Write Markdown or use the visual editor. Link a term with [text](/dictionary/term-slug/)."
+        default: ""
+        description: "Optional. When it happened, if that differs from the publication date. Shown instead of it."
+      - { name: cover, component: cover }
+      - { name: coverAlt, component: coverAlt }
+      - { name: tags, component: tags }
+      - { name: related, component: related }
+      - { name: references, component: references }
+      - { name: language, component: language }
+      - { name: updated, component: updated }
+
   - name: sacred
     label: Sacred
     type: collection
     path: src/content/sacred
-    format: yaml-frontmatter
-    filename:
-      template: "{primary}.md"
-      field: create
+    filename: "{primary}.md"
+    subfolders: false
+    create: { label: New essay }
+    operations: { rename: false }
+    view:
+      fields: [title, draft, published]
+      sort: [published, title]
+      search: [title, description, tags]
+      default: { sort: published, order: desc }
     fields:
-      - name: title
-        type: string
-        required: true
-      - name: description
-        type: text
-        required: true
-        description: "One concise sentence describing the entry."
-      - name: draft
-        type: boolean
-        default: true
-        description: "On: save privately. Off: publish when saved, with a publication date."
-      - name: published
-        type: date
-        description: "Required before publishing. Use the date of publication."
-      - name: updated
-        type: date
-      - name: language
-        type: string
-        default: "en"
-        description: "Language code, e.g. en or bg."
-      - name: tags
-        type: string
-        list: true
-      - name: related
-        type: string
-        list: true
-        description: "Exact Dictionary slugs, e.g. attention. Must exist before publishing."
-      - name: cover
-        type: image
-      - name: coverAlt
-        type: string
-        label: "Cover alternative text"
-      - name: references
-        type: object
-        list: true
-        fields:
-          - name: title
-            type: string
-            required: true
-          - name: url
-            type: string
-            required: true
-          - name: note
-            type: text
-      - name: body
-        type: rich-text
-        description: "Write Markdown or use the visual editor. Link a term with [text](/dictionary/term-slug/)."
+      - { name: title, component: title }
+      - { name: description, component: description }
+      - { name: body, component: body }
+      - { name: draft, component: draft }
+      - { name: published, component: published }
+      - { name: cover, component: cover }
+      - { name: coverAlt, component: coverAlt }
+      - { name: tags, component: tags }
+      - { name: related, component: related }
+      - { name: references, component: references }
+      - { name: language, component: language }
+      - { name: updated, component: updated }
+
   - name: dictionary
     label: Dictionary
     type: collection
     path: src/content/dictionary
-    format: yaml-frontmatter
-    filename:
-      template: "{primary}.md"
-      field: create
+    filename: "{primary}.md"
+    subfolders: false
+    create: { label: New definition }
+    operations: { rename: false }
+    view:
+      fields: [title, draft, published]
+      sort: [title, published]
+      search: [title, description, definition, aliases, tags]
+      default: { sort: title, order: asc }
     fields:
-      - name: title
-        type: string
-        required: true
-      - name: description
-        type: text
-        required: true
-        description: "One concise sentence describing the entry."
-      - name: draft
-        type: boolean
-        default: true
-        description: "On: save privately. Off: publish when saved, with a publication date."
-      - name: published
-        type: date
-        description: "Required before publishing. Use the date of publication."
-      - name: updated
-        type: date
+      - { name: title, component: title, label: Term }
+      - { name: description, component: description }
+      - { name: body, component: body }
+      - { name: draft, component: draft }
+      - { name: published, component: published }
       - name: definition
+        label: Definition
         type: text
-        required: true
-        description: "A short definition in your own words."
+        description: "Optional. A fuller definition in your own words. Without it, the description is used."
       - name: aliases
+        label: Also known as
         type: string
         list: true
-      - name: language
-        type: string
-        default: "en"
-        description: "Language code, e.g. en or bg."
-      - name: tags
-        type: string
-        list: true
-      - name: related
-        type: string
-        list: true
-        description: "Exact Dictionary slugs, e.g. attention. Must exist before publishing."
-      - name: cover
-        type: image
-      - name: coverAlt
-        type: string
-        label: "Cover alternative text"
-      - name: references
-        type: object
-        list: true
-        fields:
-          - name: title
-            type: string
-            required: true
-          - name: url
-            type: string
-            required: true
-          - name: note
-            type: text
-      - name: body
-        type: rich-text
-        description: "Write Markdown or use the visual editor. Link a term with [text](/dictionary/term-slug/)."
+      - { name: cover, component: cover }
+      - { name: coverAlt, component: coverAlt }
+      - { name: tags, component: tags }
+      - { name: related, component: related }
+      - { name: references, component: references }
+      - { name: language, component: language }
+      - { name: updated, component: updated }
+
   - name: projects
     label: Projects
     type: collection
     path: src/content/projects
-    format: yaml-frontmatter
-    filename:
-      template: "{primary}.md"
-      field: create
+    filename: "{primary}.md"
+    subfolders: false
+    create: { label: New project }
+    operations: { rename: false }
+    view:
+      fields: [title, status, draft, published]
+      sort: [published, title, status]
+      search: [title, description, tags]
+      default: { sort: published, order: desc }
     fields:
-      - name: title
-        type: string
-        required: true
-      - name: description
-        type: text
-        required: true
-        description: "One concise sentence describing the entry."
-      - name: draft
-        type: boolean
-        default: true
-        description: "On: save privately. Off: publish when saved, with a publication date."
-      - name: published
-        type: date
-        description: "Required before publishing. Use the date of publication."
-      - name: updated
-        type: date
+      - { name: title, component: title }
+      - { name: description, component: description }
+      - { name: body, component: body }
+      - { name: draft, component: draft }
+      - { name: published, component: published }
       - name: status
+        label: Status
         type: select
-        options: {"values": ["planned", "active", "maintained", "completed", "archived"]}
+        options:
+          values:
+            - { value: planned, label: Planned }
+            - { value: active, label: Active }
+            - { value: maintained, label: Maintained }
+            - { value: completed, label: Completed }
+            - { value: archived, label: Archived }
       - name: period
+        label: Period
         type: string
-      - name: repository
-        type: string
-        description: "Optional HTTPS repository URL."
-      - name: liveUrl
-        type: string
-        description: "Optional HTTPS project URL."
-      - name: language
-        type: string
-        default: "en"
-        description: "Language code, e.g. en or bg."
-      - name: tags
-        type: string
-        list: true
-      - name: related
-        type: string
-        list: true
-        description: "Exact Dictionary slugs, e.g. attention. Must exist before publishing."
-      - name: cover
-        type: image
-      - name: coverAlt
-        type: string
-        label: "Cover alternative text"
-      - name: references
-        type: object
-        list: true
-        fields:
-          - name: title
-            type: string
-            required: true
-          - name: url
-            type: string
-            required: true
-          - name: note
-            type: text
-      - name: body
-        type: rich-text
-        description: "Write Markdown or use the visual editor. Link a term with [text](/dictionary/term-slug/)."
+        description: "Optional, in your own words, such as 2025–2026."
+      - { name: repository, component: webAddress, label: Source code link }
+      - { name: liveUrl, component: webAddress, label: Live project link }
+      - { name: cover, component: cover }
+      - { name: coverAlt, component: coverAlt }
+      - { name: tags, component: tags }
+      - { name: related, component: related }
+      - { name: references, component: references }
+      - { name: language, component: language }
+      - { name: updated, component: updated }

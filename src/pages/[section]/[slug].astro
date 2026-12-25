@@ -14,7 +14,7 @@ const related=entries.filter(e=>linkedEntries(entry).has(urlFor(e)));
 const backlinks=entries.filter(e=>e.id!==entry.id || e.collection!==entry.collection).filter(e=>linkedEntries(e).has(urlFor(entry)));
 const date=entryDate(entry);
 ---
-<Base title={data.title} description={data.description} section={collection} lang={data.language} article date={data.published} image={data.cover || '/social.png'}>
+<Base title={data.title} description={data.description} section={collection} lang={data.language} article date={data.published} image={data.cover && !/\.svg$/i.test(data.cover) ? data.cover : '/social.png'}>
   <main id="main" class="article-shell">
     <div class="article-layout">
       <article class="article" data-pagefind-body data-pagefind-filter={'section:'+sectionInfo[collection].title}>
@@ -26,7 +26,7 @@ const date=entryDate(entry);
         </header>
         <div id="entry-body" class="prose">
           {data.cover && <figure><img src={data.cover} alt={data.coverAlt || ''} loading="lazy" decoding="async" /></figure>}
-          {collection==='dictionary' && <><div class="definition"><p class="eyebrow">Definition</p><p>{data.definition}</p></div>{data.aliases.length>0&&<p class="aliases" data-pagefind-meta="aliases">Also: {data.aliases.join(', ')}</p>}</>}
+          {collection==='dictionary' && <>{data.definition&&<div class="definition"><p class="eyebrow">Definition</p><p>{data.definition}</p></div>}{data.aliases.length>0&&<p class="aliases" data-pagefind-meta="aliases">Also: {data.aliases.join(', ')}</p>}</>}
           {collection==='projects' && <div class="project-links">{data.period && <span>{data.period}</span>}{data.repository&&<a href={data.repository}>Repository →</a>}{data.liveUrl&&<a href={data.liveUrl}>Live project →</a>}</div>}
           <Content />
           {data.references.length>0 && <section class="reference-list"><h2>Sources</h2><ul>{data.references.map(ref=><li><a href={ref.url}>{ref.title}</a>{ref.note&&<span> — {ref.note}</span>}</li>)}</ul></section>}
