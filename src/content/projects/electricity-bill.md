@@ -13,7 +13,7 @@ tags:
   - experiment
   - weekend project
   - building
-cover: /media/01-cover.svg
+cover: /media/01-cover.png
 coverAlt: anomaly
 ---
 ## From suspicion to investigation
@@ -26,7 +26,7 @@ Rather than relying on intuition, I decided to investigate.
 
 ## Reconstructing the evidence
 
-![02-consumption.svg](/media/02-consumption.svg)
+![02-consumption.png](/media/02-consumption.png)
 
 Using electronic invoices, payment records and a paper invoice, I reconstructed two years of electricity billing history.
 
@@ -38,7 +38,7 @@ The analysis separated three important factors: electricity prices, consumption 
 
 ## What the data revealed
 
-![03-december-assessment.svg](/media/03-december-assessment.svg)
+![03-december-assessment.png](/media/03-december-assessment.png)
 
 Across nine directly comparable year-over-year billing periods, changes in consumption actually reduced expenditure. Higher effective electricity prices accounted for the overall increase across those periods.
 
