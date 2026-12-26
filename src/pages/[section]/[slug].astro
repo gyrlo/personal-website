@@ -1,32 +1,35 @@
 ---
 import {render} from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import {publishedEntries,sectionInfo,urlFor,formatDate,entryDate,linkedEntries,type Entry} from '../../lib/content';
+import {publishedEntries,sectionInfo,urlFor,formatDate,entryDate,revisedDate,summaryFor,linkedEntries,type Entry} from '../../lib/content';
+import {wikipediaLinks,type WikipediaLink} from '../../lib/wikipedia';
 export async function getStaticPaths(){
   const entries=await publishedEntries();
-  return entries.map(entry=>({params:{section:entry.collection,slug:entry.id},props:{entry,entries}}));
+  const official=await wikipediaLinks(entries.filter(entry=>entry.collection==='dictionary'));
+  return entries.map(entry=>({params:{section:entry.collection,slug:entry.id},props:{entry,entries,wikipedia:entry.collection==='dictionary'?official.get(entry.id):undefined}}));
 }
-interface Props {entry:Entry;entries:Entry[]}
-const {entry,entries}=Astro.props;
+interface Props {entry:Entry;entries:Entry[];wikipedia:WikipediaLink|undefined}
+const {entry,entries,wikipedia}=Astro.props;
 const {Content,headings}=await render(entry);
 const {data,collection}=entry;
 const related=entries.filter(e=>linkedEntries(entry).has(urlFor(e)));
 const backlinks=entries.filter(e=>e.id!==entry.id || e.collection!==entry.collection).filter(e=>linkedEntries(e).has(urlFor(entry)));
 const date=entryDate(entry);
+const revised=revisedDate(entry);
 ---
-<Base title={data.title} description={data.description} section={collection} lang={data.language} article date={data.published} image={data.cover && !/\.svg$/i.test(data.cover) ? data.cover : '/social.png'}>
+<Base title={data.title} description={summaryFor(entry)} section={collection} lang={data.language} article date={data.published} image={data.cover && !/\.svg$/i.test(data.cover) ? data.cover : '/social.png'}>
   <main id="main" class="article-shell">
     <div class="article-layout">
       <article class="article" data-pagefind-body data-pagefind-filter={'section:'+sectionInfo[collection].title}>
         <header class="article-header">
           <a class="eyebrow section-link" href={'/'+collection+'/'}>{sectionInfo[collection].title} <span aria-hidden="true">/</span></a>
           <h1 data-pagefind-meta="title">{data.title}</h1>
-          <p class="article-deck">{data.description}</p>
-          <div class="article-meta">{date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}{collection==='projects' && data.status && <span>{data.status}</span>}{data.tags.map(tag=><span>{tag}</span>)}<button class="quiet js-only share-button" type="button" data-share>Share →</button></div>
+          {data.description && <p class="article-deck">{data.description}</p>}
+          <div class="article-meta">{date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}{revised && <span>Updated <time datetime={revised.toISOString()}>{formatDate(revised)}</time></span>}{collection==='projects' && data.status && <span>{data.status}</span>}{data.tags.map(tag=><span>{tag}</span>)}<button class="quiet js-only share-button" type="button" data-share>Share →</button></div>
         </header>
         <div id="entry-body" class="prose">
           {data.cover && <figure><img src={data.cover} alt={data.coverAlt || ''} loading="lazy" decoding="async" /></figure>}
-          {collection==='dictionary' && <>{data.definition&&<div class="definition"><p class="eyebrow">Definition</p><p>{data.definition}</p></div>}{data.aliases.length>0&&<p class="aliases" data-pagefind-meta="aliases">Also: {data.aliases.join(', ')}</p>}</>}
+          {collection==='dictionary' && <>{data.definition&&<div class="definition"><p class="eyebrow">Definition</p><p>{data.definition}</p></div>}{wikipedia&&<p class="official" data-pagefind-ignore>Official definition: <a href={wikipedia.url}>{wikipedia.label}</a></p>}{data.aliases.length>0&&<p class="aliases" data-pagefind-meta="aliases">Also: {data.aliases.join(', ')}</p>}</>}
           {collection==='projects' && <div class="project-links">{data.period && <span>{data.period}</span>}{data.repository&&<a href={data.repository}>Repository →</a>}{data.liveUrl&&<a href={data.liveUrl}>Live project →</a>}</div>}
           <Content />
           {data.references.length>0 && <section class="reference-list"><h2>Sources</h2><ul>{data.references.map(ref=><li><a href={ref.url}>{ref.title}</a>{ref.note&&<span> — {ref.note}</span>}</li>)}</ul></section>}

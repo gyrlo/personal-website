@@ -6,6 +6,7 @@ import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import { visit } from 'unist-util-visit';
 import { remarkWikiLinks } from './wiki.mjs';
+import { excerpt } from './autofill';
 import site from '../config/site.json';
 
 export const sections = ['profane','sacred','dictionary','projects'] as const;
@@ -21,7 +22,17 @@ export const sectionInfo = {
 };
 export const urlFor = (entry: Entry) => '/' + entry.collection + '/' + entry.id + '/';
 export const formatDate = (date: Date | undefined) => date ? new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(date) : '';
-export const entryDate = (e: Entry) => e.collection === 'profane' ? e.data.eventDate ?? e.data.published : e.data.updated ?? e.data.published;
+// The CMS fills every date with the day an entry is created, so an event only counts when it came before
+// publication and a revision only when it came after. Changing the publication date alone is then enough.
+export const entryDate = (e: Entry) => {
+  const {published} = e.data;
+  const event = e.collection === 'profane' ? e.data.eventDate : undefined;
+  return event && (!published || event < published) ? event : published;
+};
+export const revisedDate = (e: Entry) => e.collection !== 'profane' && e.data.updated && e.data.published && e.data.updated > e.data.published ? e.data.updated : undefined;
+/** A short summary for lists, search and link previews; taken from the text when the author wrote none. */
+export const summaryFor = (e: Entry) => e.data.description ?? (e.collection === 'dictionary' ? e.data.definition : undefined) ?? excerpt(e.body);
+export const definitionFor = (e: Entry) => (e.collection === 'dictionary' ? e.data.definition : undefined) ?? summaryFor(e);
 const publicEntry = (e: Entry) => !e.data.draft && (!e.data.demo || demoMode);
 export async function publishedEntries(): Promise<Entry[]> {
   const collectionRoot = resolve('src', demoMode ? 'demo-content' : 'content');
@@ -29,6 +40,7 @@ export async function publishedEntries(): Promise<Entry[]> {
   const entries = (await Promise.all(populatedSections.map(async (section) => await getCollection(section)))).flat() as Entry[];
   const result = entries.filter(publicEntry);
   const known = new Set<string>();
+  const unpublished = new Set(entries.filter(e => !publicEntry(e)).map(urlFor));
   for (const entry of result) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id)) throw new Error('Invalid entry slug: ' + entry.id);
     const path = urlFor(entry);
@@ -36,8 +48,10 @@ export async function publishedEntries(): Promise<Entry[]> {
     known.add(path);
   }
   for (const entry of result) {
+    const written = bodyLinks(entry);
     for (const target of linkedEntries(entry)) {
-      if (!known.has(target)) throw new Error('Broken published reference in ' + urlFor(entry) + ': ' + target);
+      // A related term that is still a draft appears once it is published; a link in the text would be a dead link.
+      if (!known.has(target) && !(unpublished.has(target) && !written.has(target))) throw new Error('Broken published reference in ' + urlFor(entry) + ': ' + target);
     }
   }
   return result;
@@ -46,7 +60,7 @@ export function normalizedEntryPath(href: string) {
   const path = href.split(/[?#]/)[0]?.replace(/\/+$/, '') + '/';
   return /^\/(profane|sacred|dictionary|projects)\/[a-z0-9-]+\/$/.test(path) ? path : null;
 }
-export function linkedEntries(entry: Entry): Set<string> {
+function bodyLinks(entry: Entry): Set<string> {
   const refs = new Set<string>();
   const tree = unified().use(remarkParse).use(remarkGfm).use(remarkWikiLinks).runSync(unified().use(remarkParse).use(remarkGfm).parse(entry.body ?? ''));
   visit(tree, ['link','definition'], (node: any) => {
@@ -57,8 +71,10 @@ export function linkedEntries(entry: Entry): Set<string> {
       throw new Error('Invalid internal entry path in '+urlFor(entry)+': '+node.url);
     }
   });
-  for (const slug of entry.data.related) refs.add('/dictionary/'+slug+'/');
   return refs;
+}
+export function linkedEntries(entry: Entry): Set<string> {
+  return bodyLinks(entry).union(new Set(entry.data.related.map(slug => '/dictionary/'+slug+'/')));
 }
 export function sortEntries(entries: Entry[], section: Section): Entry[] {
   return entries.filter(e => e.collection === section).sort((a,b) => section === 'dictionary'
@@ -68,7 +84,7 @@ export function sortEntries(entries: Entry[], section: Section): Entry[] {
 export function previewFor(e: Entry) {
   return {
     path: urlFor(e), title:e.data.title, section:e.collection,
-    description:e.collection === 'dictionary' ? e.data.definition ?? e.data.description : e.data.description,
+    description:definitionFor(e) ?? '',
     aliases:e.collection === 'dictionary' ? e.data.aliases : [],
   };
 }

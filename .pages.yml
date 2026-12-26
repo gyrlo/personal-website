@@ -32,8 +32,7 @@ components:
   description:
     type: text
     label: Description
-    required: true
-    description: "One concise sentence, shown in lists, search and link previews."
+    description: "Optional. One sentence shown under the title, in lists and in link previews. Left empty, lists and previews use the start of your text."
   body:
     type: rich-text
     label: Text
@@ -52,12 +51,11 @@ components:
   published:
     type: date
     label: Publication date
-    description: "Starts as today. If you publish an older draft, change it to the day it goes live."
+    description: "Filled in with today. Change it to backdate the entry, or when you publish an older draft."
   updated:
     type: date
     label: Revised on
-    default: ""
-    description: "Optional. Set only after a substantial revision."
+    description: "Filled in with today. The site shows it only when it is later than the publication date."
   tags:
     type: string
     label: Tags
@@ -68,11 +66,11 @@ components:
   coverAlt:
     type: string
     label: Cover image description
-    description: "Needed to publish with a cover. Say what the image shows, for readers who cannot see it."
+    description: "Optional. Read aloud to visitors who cannot see the image."
   related:
     type: reference
     label: Related Dictionary terms
-    description: "Choose published terms. A link to a draft term stops the site from updating."
+    description: "Optional. A term that is still a draft appears here on the site once you publish it."
     options:
       collection: dictionary
       multiple: true
@@ -82,10 +80,7 @@ components:
   references:
     type: object
     label: Sources
-    list:
-      collapsible:
-        collapsed: true
-        summary: "{fields.title}"
+    list: true
     fields:
       - name: title
         label: Source title
@@ -135,15 +130,14 @@ content:
       - name: eventDate
         label: Event date
         type: date
-        default: ""
-        description: "Optional. When it happened, if that differs from the publication date. Shown instead of it."
+        description: "Filled in with today. When it happened; shown instead of the publication date if it is earlier."
+      - { name: updated, component: updated }
       - { name: cover, component: cover }
       - { name: coverAlt, component: coverAlt }
       - { name: tags, component: tags }
       - { name: related, component: related }
       - { name: references, component: references }
       - { name: language, component: language }
-      - { name: updated, component: updated }
 
   - name: sacred
     label: Sacred
@@ -164,13 +158,13 @@ content:
       - { name: body, component: body }
       - { name: draft, component: draft }
       - { name: published, component: published }
+      - { name: updated, component: updated }
       - { name: cover, component: cover }
       - { name: coverAlt, component: coverAlt }
       - { name: tags, component: tags }
       - { name: related, component: related }
       - { name: references, component: references }
       - { name: language, component: language }
-      - { name: updated, component: updated }
 
   - name: dictionary
     label: Dictionary
@@ -187,25 +181,33 @@ content:
       default: { sort: title, order: asc }
     fields:
       - { name: title, component: title, label: Term }
-      - { name: description, component: description }
-      - { name: body, component: body }
+      - name: definition
+        label: Your definition
+        type: text
+        required: true
+        description: "What it means, in your own words."
+      - { name: body, component: body, label: More text }
       - { name: draft, component: draft }
       - { name: published, component: published }
-      - name: definition
-        label: Definition
-        type: text
-        description: "Optional. A fuller definition in your own words. Without it, the description is used."
+      - { name: updated, component: updated }
+      - name: wikipedia
+        label: Wikipedia article
+        type: string
+        pattern:
+          regex: "^https://[a-z-]+(\\.m)?\\.wikipedia\\.org/wiki/[^\\s?]+$"
+          message: Paste the address of a Wikipedia article, such as https://en.wikipedia.org/wiki/Attention
+        description: "Leave empty: the article with the same name as the term is linked for you. Paste an address only if that is the wrong article."
       - name: aliases
         label: Also known as
         type: string
         list: true
+      - { name: description, component: description, description: "Optional. An extra line under the title. Lists and previews use your definition." }
       - { name: cover, component: cover }
       - { name: coverAlt, component: coverAlt }
       - { name: tags, component: tags }
       - { name: related, component: related }
       - { name: references, component: references }
       - { name: language, component: language }
-      - { name: updated, component: updated }
 
   - name: projects
     label: Projects
@@ -226,6 +228,7 @@ content:
       - { name: body, component: body }
       - { name: draft, component: draft }
       - { name: published, component: published }
+      - { name: updated, component: updated }
       - name: status
         label: Status
         type: select
@@ -248,4 +251,3 @@ content:
       - { name: related, component: related }
       - { name: references, component: references }
       - { name: language, component: language }
-      - { name: updated, component: updated }

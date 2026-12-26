@@ -57,6 +57,9 @@ test('Wikipedia explicit loading, plain-text expansion, provenance and failure f
   await expect(page.getByRole('link',{name:'CC BY-SA 4.0'})).toBeVisible();
   await page.getByRole('button',{name:'Read available article text here'}).click();await expect(page.locator('#reference-content')).toContainText('More context.');
   expect(calls).toBe(2);await page.getByRole('button',{name:'Close reference'}).click();
+  await page.goto('/dictionary/attention/');await expect(page.locator('.definition')).toContainText('selective allocation');
+  await page.getByRole('link',{name:'Attention on Wikipedia'}).click();await expect(page.locator('#reference-content')).toContainText('Fixture summary of Attention');
+  await page.getByRole('button',{name:'Close reference'}).click();
   await page.unroute('https://*.wikipedia.org/w/api.php?**');await page.route('https://*.wikipedia.org/w/api.php?**',r=>r.abort());
   await page.goto('/dictionary/feedback/');await page.getByRole('link',{name:'Feedback',exact:true}).click();
   await expect(page.getByRole('button',{name:'Retry'})).toBeVisible();await expect(page.getByRole('link',{name:'Open original on Wikipedia'})).toBeVisible();
