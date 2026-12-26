@@ -3,5 +3,13 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm run check:production && pnpm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/media/(.*).svg",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox" }
+      ]
+    }
+  ]
 }

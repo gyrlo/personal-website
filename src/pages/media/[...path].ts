@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {publishedEntries,entryMedia} from '../../lib/content';
-const mimes:Record<string,string>={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',avif:'image/avif',gif:'image/gif'};
+import mediaTypes from '../../lib/media-types.json';
+const mimes:Record<string,string>=mediaTypes;
 export async function getStaticPaths(){
   const files=new Set<string>();
   for(const entry of await publishedEntries())for(const path of entryMedia(entry)){
